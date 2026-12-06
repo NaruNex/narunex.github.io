@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaruNex</title>
+  <meta name="description" content="NaruNex は、アイデアを小さく形にして素早く届けるプロダクト開発チームです。">
+  <meta name="theme-color" content="#2563EB">
+  <meta property="og:title" content="NaruNex">
+  <meta property="og:description" content="日常の不便を、プロダクトに。NaruNex はアイデアを小さく形にして素早く届けるプロダクト開発チームです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://narunex.com/">
+  <meta property="og:image" content="https://narunex.com/assets/narunex.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Cpath d='M20 46V18h5l14 19V18h5v28h-5L25 27v19z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    :root {
+      --brand: #2563EB;
+      --brand-deep: #1D4ED8;
+      --ink: #0A0A0A;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --max: 1120px;
+      --font: "Space Grotesk", "Zen Kaku Gothic New", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    body {
+      margin: 0; font-family: var(--font); color: var(--ink); background: #fff;
+      line-height: 1.8; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+    .nb { display: inline-block; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.9);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo img { display: block; height: 22px; width: auto; }
+    nav { display: flex; gap: 32px; font-size: 14px; font-weight: 500; }
+    nav a { color: var(--muted); transition: color .2s; }
+    nav a:hover, nav a.active { color: var(--ink); }
+    nav a.active { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+    /* Hero */
+    .hero { padding: 160px 0 140px; border-bottom: 1px solid var(--line); }
+    .hero h1 {
+      margin: 0; font-size: clamp(44px, 8vw, 104px); line-height: 1.12;
+      letter-spacing: -.03em; font-weight: 700;
+    }
+    .hero h1 span { color: var(--brand); }
+    .hero p { margin: 40px 0 0; max-width: 480px; font-size: 17px; color: var(--muted); }
+
+    /* Section */
+    section { padding: 120px 0; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: 240px 1fr; gap: 48px; }
+    .label {
+      display: flex; align-items: baseline; gap: 10px; height: fit-content;
+      font-size: 14px; font-weight: 500; letter-spacing: .04em;
+    }
+    .label .no { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .label .slash { color: var(--brand); font-weight: 700; }
+    h2 { margin: 0 0 24px; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.2; letter-spacing: -.03em; font-weight: 700; }
+    .text { margin: 0; max-width: 620px; font-size: 17px; color: var(--muted); }
+
+    /* Rows */
+    .rows { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .row {
+      display: grid; grid-template-columns: 72px 1fr auto; gap: 24px; align-items: baseline;
+      padding: 32px 0; border-bottom: 1px solid var(--line);
+    }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .row .no { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .row h3 { margin: 0; font-size: 26px; letter-spacing: -.025em; font-weight: 700; }
+    .row h3 small { margin-left: 12px; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+    .row p { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 560px; }
+    .row .tech { margin-top: 14px; font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #C4C9D2; }
+    .status.live { color: var(--brand); }
+    .status.live::before { background: var(--brand); }
+
+    .values .row { grid-template-columns: 72px 1fr; }
+    .values .no { font-size: 32px; font-weight: 500; letter-spacing: -.03em; color: var(--brand); line-height: 1; }
+    .values .row h3 { font-size: 22px; }
+
+    .members {
+      list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .members li { padding-top: 32px; }
+    .members .no { display: block; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .members h3 { margin: 6px 0 0; font-size: 22px; letter-spacing: -.02em; font-weight: 700; }
+
+    /* Contact */
+    .contact { background: var(--brand); color: #fff; border: 0; }
+    .contact .label .no { color: rgba(255,255,255,.6); }
+    .contact .label .slash { color: #fff; }
+    .contact .text { color: rgba(255,255,255,.8); }
+    .contact a.big {
+      display: inline-flex; align-items: baseline; gap: 16px; margin-top: 40px;
+      font-size: clamp(32px, 5vw, 56px); font-weight: 700; letter-spacing: -.03em;
+      border-bottom: 2px solid rgba(255,255,255,.4); transition: border-color .2s, gap .2s;
+    }
+    .contact a.big:hover { border-color: #fff; gap: 24px; }
+
+    footer { background: var(--brand-deep); color: rgba(255,255,255,.7); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; padding: 28px 0; }
+    footer a:hover { color: #fff; }
+
+    /* Reveal */
+    .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; gap: 24px; }
+      .row, .values .row { grid-template-columns: 48px 1fr; gap: 16px; }
+      .row > .status { grid-column: 2; }
+      .members { grid-template-columns: 1fr; gap: 0; }
+      .members li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); }
+      .members li:last-child { border-bottom: 0; padding-bottom: 0; }
+      .members h3 { margin: 0; }
+      .values .no { font-size: 24px; }
+      .hero { padding: 104px 0 96px; }
+      section { padding: 88px 0; }
+    }
+    @media (max-width: 560px) {
+      nav { gap: 20px; }
+      nav a.opt { display: none; }
+      h2 { font-size: 28px; }
+      .row h3 small { display: block; margin: 4px 0 0; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="wrap">
+      <a href="#top" class="logo"><img src="assets/logo.png" alt="NaruNex" width="120" height="23"></a>
+      <nav aria-label="メイン">
+        <a href="#about" class="opt">About</a>
+        <a href="#works">Works</a>
+        <a href="#members" class="opt">Members</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <h1 class="reveal">日常の不便を、<br><span>プロダクトに。</span></h1>
+        <p class="reveal">NaruNex は、アイデアを小さく形にして素早く届けるプロダクト開発チームです。</p>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap grid">
+        <div class="label"><span class="no">01</span><span class="slash">/</span>About</div>
+        <div>
+          <h2 class="reveal"><span class="nb">アイデアから運用まで、</span><span class="nb">自分たちの手で。</span></h2>
+          <p class="text reveal">アイデアの段階から設計・開発・運用までを自分たちの手で行うプロダクト開発チームです。まず最小の形でつくり、使ってもらいながら磨いていきます。</p>
+          <ol class="rows values">
+            <li class="row reveal"><span class="no">01</span><div><h3>Idea</h3><p>身近な「ちょっと不便」から、つくるものを見つける。</p></div></li>
+            <li class="row reveal"><span class="no">02</span><div><h3>Build</h3><p>まずは最小の形（MVP）でつくり、使ってもらう。</p></div></li>
+            <li class="row reveal"><span class="no">03</span><div><h3>Improve</h3><p>使われ方を見ながら、小さなサイクルで改善を重ねる。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="wrap grid">
+        <div class="label"><span class="no">02</span><span class="slash">/</span>Works</div>
+        <div>
+          <h2 class="reveal">プロジェクト</h2>
+          <ol class="rows">
+            <li class="row reveal">
+              <span class="no">W—01</span>
+              <div>
+                <h3>わりぽけ<small>waripoke — Web App</small></h3>
+                <p>みんなで使ったお金をかんたんに割り勘できるWebアプリ。立て替えや精算の手間を減らします。</p>
+                <div class="tech">Next.js · Django · PostgreSQL · Docker</div>
+              </div>
+              <span class="status">Paused</span>
+            </li>
+            <li class="row reveal">
+              <span class="no">W—02</span>
+              <div>
+                <h3>TaBuild<small>Travel Planner — App</small></h3>
+                <p>行きたい場所から旅程を組み立てるアプリ。移動時間やコストを計算しながら、ブロックを積むように旅をつくれます。</p>
+                <div class="tech">iOS · Map · Itinerary</div>
+              </div>
+              <span class="status live">In Development</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="members">
+      <div class="wrap grid">
+        <div class="label"><span class="no">03</span><span class="slash">/</span>Members</div>
+        <div>
+          <h2 class="reveal">メンバー</h2>
+          <ul class="members">
+            <li class="reveal"><span class="no">M—01</span><h3>Taichi Shirakawa</h3></li>
+            <li class="reveal"><span class="no">M—02</span><h3>Rion Nakagaki</h3></li>
+            <li class="reveal"><span class="no">M—03</span><h3>Rintaro Suzuki</h3></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap grid">
+        <div class="label"><span class="no">04</span><span class="slash">/</span>Contact</div>
+        <div>
+          <h2>一緒につくりませんか？</h2>
+          <p class="text">プロジェクトへのご相談・ご質問は、GitHub からお気軽にどうぞ。</p>
+          <a class="big" href="https://github.com/NaruNex" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> NaruNex</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // ナビ: URL に #… を残さず、セクションの頭をヘッダーの真下に合わせる
+    const HEADER = 64;
+    const links = [...document.querySelectorAll('nav a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    let locked = null; // クリックしたリンクを、ユーザーが自分でスクロールするまで優先する
+
+    const setActive = (id) => links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+
+    const updateActive = () => {
+      if (locked) return setActive(locked);
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let current = '';
+      sections.forEach((sec) => { if (sec.offsetTop - HEADER - 120 <= window.scrollY) current = sec.id; });
+      if (atBottom) current = sections[sections.length - 1].id;
+      setActive(current);
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const target = id === 'top' ? null : document.getElementById(id);
+        if (id !== 'top' && !target) return;
+        e.preventDefault();
+        if (target) target.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+        locked = target ? id : null;
+        window.scrollTo({ top: target ? target.offsetTop - HEADER : 0, behavior: 'smooth' });
+        updateActive();
+        a.blur();
+      });
+    });
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { locked = null; }, { passive: true }));
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      items.forEach((el) => io.observe(el));
+    } else {
+      items.forEach((el) => el.classList.add('in'));
+    }
+  </script>
+</body>
+</html>
